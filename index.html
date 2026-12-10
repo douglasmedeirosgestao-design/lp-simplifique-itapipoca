@@ -158,6 +158,9 @@
   .preco .valor{font-weight:900;font-size:30px;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
   .preco .valor sup{font-size:13px;vertical-align:top;position:relative;top:4px;margin-right:2px}
   .preco .un{font-size:12px;font-weight:800}
+  .preco .valor.longo{font-size:23px}
+  .oferta:nth-child(4)::after{animation-delay:4.4s}
+  .loja-cartao span{display:block}
 
   .loja-cartao{margin-top:22px;overflow:hidden}
   .loja-cartao img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform 6s ease-out}
@@ -212,10 +215,10 @@
     </div>
   </header>
 
-  <div class="faixa" aria-label="Pisos tipo A a partir de R$ 19,99 o m², argamassa a partir de R$ 11,99, cerâmica grande formato a partir de R$ 29,99 o m², toda a loja em até 12x sem juros">
+  <div class="faixa" aria-label="Pisos tipo A a partir de R$ 19,99 o m², argamassa a partir de R$ 11,99, cerâmica grande formato a partir de R$ 29,99 o m², ar-condicionado 12.000 BTUs por R$ 1.999,99, toda a loja em até 12x sem juros">
     <div class="trilho" aria-hidden="true">
-      <span>Pisos tipo A <b>R$ 19,99 m²</b></span><span>Argamassa <b>R$ 11,99</b></span><span>Cerâmica grande formato <b>R$ 29,99 m²</b></span><span>Toda a loja em <b>12x sem juros</b></span><span><b>Cobrimos</b> qualquer orçamento</span>
-      <span>Pisos tipo A <b>R$ 19,99 m²</b></span><span>Argamassa <b>R$ 11,99</b></span><span>Cerâmica grande formato <b>R$ 29,99 m²</b></span><span>Toda a loja em <b>12x sem juros</b></span><span><b>Cobrimos</b> qualquer orçamento</span>
+      <span>Pisos tipo A <b>R$ 19,99 m²</b></span><span>Argamassa <b>R$ 11,99</b></span><span>Cerâmica grande formato <b>R$ 29,99 m²</b></span><span>Ar-condicionado 12.000 BTUs <b>R$ 1.999,99</b></span><span>Toda a loja em <b>12x sem juros</b></span><span><b>Cobrimos</b> qualquer orçamento</span>
+      <span>Pisos tipo A <b>R$ 19,99 m²</b></span><span>Argamassa <b>R$ 11,99</b></span><span>Cerâmica grande formato <b>R$ 29,99 m²</b></span><span>Ar-condicionado 12.000 BTUs <b>R$ 1.999,99</b></span><span>Toda a loja em <b>12x sem juros</b></span><span><b>Cobrimos</b> qualquer orçamento</span>
     </div>
   </div>
 
@@ -285,6 +288,10 @@
       <div class="nome"><b>Cerâmica grande formato</b><small>Tipo A, retificada</small></div>
       <div class="preco"><span class="de">A partir de</span><span class="valor"><sup>R$</sup><span class="conta" data-valor="29.99">29,99</span></span><span class="un">o m²</span></div>
     </article>
+    <article class="oferta revelar" tabindex="0">
+      <div class="nome"><b>Ar-condicionado</b><small>12.000 BTUs Inverter</small></div>
+      <div class="preco"><span class="de">Por apenas</span><span class="valor longo"><sup>R$</sup><span class="conta" data-valor="1999.99">1.999,99</span></span><span class="un">a unidade</span></div>
+    </article>
   </section>
 
   <section class="cartao loja-cartao revelar">
@@ -293,7 +300,8 @@
       <div class="pino" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></div>
       <div>
         <strong>Simplifique Home Center Itapipoca</strong>
-        <span>Itapipoca - CE · rota no botão "Ir até a loja"</span>
+        <span>Rua Antônio de Oliveira Guimarães, 1200 – Fazendinha, Itapipoca - CE</span>
+        <span>Sexta e sábado (até 14h) · rota no botão "Ir até a loja"</span>
       </div>
     </div>
   </section>
@@ -312,7 +320,7 @@ var CONFIG = {
   // Cole aqui a URL do App da Web do Google Apps Script (termina em /exec). Veja o GUIA.md.
   PLANILHA_URL: "https://script.google.com/macros/s/AKfycbxXcVPP_DoNNYNMDr58xQXvpHza4Ythoj3lGFbyx29kY12L6Wq8Xts3GiLn4xnPLF2dSA/exec",
   // Opcional: ID do Pixel da Meta para registrar o evento Lead. Deixe "" para não usar.
-  PIXEL_ID: "",
+  PIXEL_ID: "632288626489775",  // [YAGO] Pixel Simplifique
   LOJA: "Itapipoca",
   LINKS: {
     vendedor: "https://wa.me/5588998425108?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Simplifique%20Itapipoca%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento.",
@@ -419,10 +427,37 @@ var CONFIG = {
   } catch(e){}
   atualizar();
 
-  /* ---------- Origem do anúncio (UTMs) ---------- */
+  /* ---------- Origem do anúncio (UTMs + parâmetros da Meta) ---------- */
+  // Guarda a origem da 1ª chegada com anúncio (vale 30 dias), para não perder se o cliente voltar sem os parâmetros
   var qs = new URLSearchParams(location.search);
+  var CHAVES = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','campaign_id','adset_id','ad_id','placement','site_source'];
   var origem = {};
-  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'].forEach(function(k){ origem[k] = qs.get(k) || ''; });
+  CHAVES.forEach(function(k){ origem[k] = qs.get(k) || ''; });
+  var temOrigem = CHAVES.some(function(k){ return origem[k]; });
+  try {
+    if (temOrigem) localStorage.setItem('simp_origem', JSON.stringify({t: Date.now(), o: origem}));
+    else {
+      var guardada = JSON.parse(localStorage.getItem('simp_origem') || 'null');
+      if (guardada && Date.now() - guardada.t < 30 * 864e5) { origem = guardada.o; origem.origem_guardada = 'sim'; }
+    }
+  } catch(e){}
+
+  // Hora em que entrou na LP nesta visita
+  var entrada = new Date();
+  try {
+    var ent = sessionStorage.getItem('simp_entrada');
+    if (ent) entrada = new Date(+ent); else sessionStorage.setItem('simp_entrada', String(entrada.getTime()));
+  } catch(e){}
+
+  // Aparelho e navegador (inclui se abriu dentro do app do Instagram/Facebook)
+  function aparelho(){
+    var ua = navigator.userAgent || '';
+    var sis = /iPhone|iPad|iPod/.test(ua) ? 'iPhone/iOS' : /Android/.test(ua) ? 'Android' : /Windows/.test(ua) ? 'Windows' : /Mac OS X/.test(ua) ? 'Mac' : 'Outro';
+    var tipo = /Mobi|Android|iPhone|iPod/.test(ua) ? 'Celular' : /iPad|Tablet/.test(ua) ? 'Tablet' : 'Computador';
+    var app = /Instagram/.test(ua) ? 'app Instagram' : /FBAN|FBAV|FB_IAB/.test(ua) ? 'app Facebook' : 'navegador';
+    return tipo + ' · ' + sis + ' · ' + app;
+  }
+  function cookie(n){ var m = document.cookie.match('(?:^|; )' + n + '=([^;]*)'); return m ? decodeURIComponent(m[1]) : ''; }
 
   /* ID do lead: o mesmo para os dois botões, se o cliente clicar nos dois */
   function idDoLead(cpf){
@@ -469,18 +504,39 @@ var CONFIG = {
       if (el.site.value) return; // robô
 
       var qual = btn.getAttribute('data-botao');
+      var id = idDoLead(so(el.cpf.value));
+      var agora = new Date();
+      var nCliques = 1, primeiro = true;
+      try {
+        nCliques = (+sessionStorage.getItem('simp_n_' + id) || 0) + 1;
+        sessionStorage.setItem('simp_n_' + id, String(nCliques));
+        primeiro = nCliques === 1;
+      } catch(e){}
+
       enviar(Object.assign({
-        id: idDoLead(so(el.cpf.value)),
+        id: id,
         nome: el.nome.value.trim(),
         cpf: el.cpf.value,
         telefone: el.telefone.value,
         bairro: el.bairro.value.trim(),
         botao: qual,
         loja: CONFIG.LOJA,
-        pagina: location.href.split(/[?#]/)[0]
+        pagina: location.href.split(/[?#]/)[0],
+        aparelho: aparelho(),
+        entrada: entrada.toISOString(),
+        clique: agora.toISOString(),
+        segundos: Math.round((agora - entrada) / 1000),
+        fbp: cookie('_fbp'),
+        fbc: cookie('_fbc'),
+        referencia: (document.referrer || '').slice(0, 200)
       }, origem));
 
-      if (window.fbq) fbq('track', 'Lead', {content_name: qual === 'vendedor' ? 'Falar com o vendedor' : 'Ir até a loja'});
+      // Pixel: "Lead" conta 1 por pessoa (mesmo ID da planilha, para conferir um a um); cada botão vira evento próprio
+      if (window.fbq) {
+        var nomeBotao = qual === 'vendedor' ? 'Falar com o vendedor' : 'Ir até a loja';
+        if (primeiro) fbq('track', 'Lead', {content_name: nomeBotao, content_category: 'LP 12/12 ' + CONFIG.LOJA}, {eventID: 'lead-' + id});
+        fbq('trackCustom', qual === 'vendedor' ? 'CliqueVendedor' : 'CliqueIrAteLoja', {loja: CONFIG.LOJA}, {eventID: qual + '-' + id + '-' + nCliques});
+      }
 
       btn.setAttribute('aria-busy','true');
       progressoTxt.textContent = qual === 'vendedor' ? 'Abrindo o WhatsApp...' : 'Abrindo a rota...';
@@ -536,7 +592,7 @@ var CONFIG = {
     function passo(t){
       if (!t0) t0 = t;
       var p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
-      elm.textContent = (alvo * e).toFixed(2).replace('.', ',');
+      elm.textContent = (alvo * e).toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2});
       if (p < 1) requestAnimationFrame(passo);
     }
     requestAnimationFrame(passo);
