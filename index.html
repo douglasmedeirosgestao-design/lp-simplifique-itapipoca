@@ -3,23 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Simplifique Itapipoca | Ofertas 12/12</title>
-<meta name="description" content="Simplifique Home Center Itapipoca: pisos tipo A a partir de R$ 19,99 o m², argamassa a partir de R$ 11,99 e cerâmica grande formato a partir de R$ 29,99 o m². Toda a loja em até 12x sem juros.">
-<meta name="theme-color" content="#030672">
-<meta property="og:title" content="Simplifique Itapipoca | Ofertas 12/12">
-<meta property="og:description" content="Toda a loja em até 12x sem juros. Cobrimos qualquer orçamento.">
+<title>Natal do Preço Baixo | Simplifique Itapipoca</title>
+<meta name="description" content="Natal do Preço Baixo na Simplifique Itapipoca: cerâmica tipo A por R$ 22,90 o m², porcelanato por R$ 29,90 o m² e ar-condicionado 12.000 BTUs por R$ 2.199,90. De 22 a 26/12.">
+<meta name="theme-color" content="#8f0b14">
+<meta property="og:title" content="Natal do Preço Baixo | Simplifique Itapipoca">
+<meta property="og:description" content="Ofertas de Natal de 22 a 26/12. Cobrimos qualquer orçamento.">
 <meta property="og:image" content="img/loja-itapipoca.webp">
-<link rel="preload" as="image" href="img/agora.webp">
+<link rel="preload" as="image" href="img/natal.webp">
 <link rel="preload" as="image" href="img/logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,700;0,800;0,900;1,900&display=swap" rel="stylesheet">
 <style>
   :root{
-    --azul:#030672;
-    --azul-2:#0b1290;
-    --laranja:#fe9200;
-    --verde:#1fa855;
+    --azul:#1E2F66;
+    --azul-2:#1E2F66;
+    --vermelho:#C9141D;
+    --vermelho-2:#8f0b14;
+    --amarelo:#FFC400;
+    --verde:#15a04a;
     --texto:#141a33;
     --cinza:#5b6075;
     --erro:#d62c2c;
@@ -28,39 +30,51 @@
   *{box-sizing:border-box;margin:0;padding:0}
   html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
   body{
-    font-family:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-family:"Montserrat",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
     color:var(--texto);
-    background:var(--azul) url("img/fundo-grade.webp") center top/100% auto repeat-y;
+    background:#7a0a12;
     min-height:100vh;line-height:1.35;overflow-x:hidden;
   }
   img{display:block;max-width:100%;height:auto;-webkit-user-drag:none;user-select:none}
-  .pagina{max-width:440px;margin:0 auto;padding:0 14px 90px;position:relative}
+  body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(circle at 50% 24%,#d4202b 0,#a30f19 48%,#5c060d 100%)}
+  .pagina{max-width:440px;margin:0 auto;padding:0 14px 90px;position:relative;z-index:1}
+
+  /* ===== NATAL: festão com pisca-pisca, neve e luzes ===== */
+  .festao,.festao i{position:absolute;left:0;right:0;top:0;height:66px;background:url("img/festao.webp") center top/427px 66px repeat-x}
+  .festao{z-index:2;top:-4px;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+  .festao i{background-image:url("img/luz-a.webp");animation:pisca 1s ease-in-out infinite alternate}
+  .festao i+i{background-image:url("img/luz-b.webp");animation-direction:alternate-reverse}
+  @keyframes pisca{from{opacity:.15}to{opacity:1}}
+  #neve{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  .bokeh{position:fixed;left:0;right:0;bottom:0;height:170px;z-index:-1;pointer-events:none;background:url("img/bokeh.webp") center bottom/440px auto repeat-x}
+  .neve-topo{position:absolute;left:-5px;right:-5px;top:-11px;width:calc(100% + 10px);height:26px;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(60,0,0,.3))}
 
   /* ===== TOPO COMPACTO ===== */
-  .hero{position:relative;padding:14px 0 4px;text-align:center}
-  .chamada{display:flex;align-items:center;justify-content:space-between;gap:3%}
-  .chamada .esq{width:47%;display:flex;flex-direction:column;align-items:center}
-  .chamada .agora{width:100%}
-  .chamada .data{width:88%;margin-top:4px;animation:pulsar 2.4s ease-in-out infinite}
-  .chamada .dir{width:50%;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .hero{position:relative;padding:50px 0 4px;text-align:center}
+  .chamada{display:flex;align-items:center;justify-content:space-between;gap:2%}
+  .chamada .esq{width:56%;display:flex;flex-direction:column;align-items:center}
+  .chamada .natal{width:100%}
+  .chamada .data{display:inline-block;margin-top:2px;background:var(--azul);border:2px solid var(--amarelo);border-radius:10px;padding:4px 12px;color:#fff;font-weight:900;font-size:clamp(13px,4vw,16px);white-space:nowrap;box-shadow:0 5px 11px rgba(0,0,0,.4);animation:pulsar 2.4s ease-in-out infinite}
+  .chamada .data b{color:var(--amarelo)}
+  .chamada .dir{width:42%;display:flex;flex-direction:column;align-items:center;gap:8px}
   .logo{width:58px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35));animation:respirar 3.2s ease-in-out infinite}
   .no-coracao{color:#fff;font-weight:900;text-transform:uppercase;line-height:1.05;text-align:center}
-  .no-coracao .l1{display:flex;align-items:center;justify-content:center;gap:5px;font-size:clamp(14px,4.3vw,18px);letter-spacing:.3px}
-  .no-coracao .l1 svg{width:1.15em;height:1.15em;fill:var(--laranja);animation:bater 1.1s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(254,146,0,.6))}
-  .no-coracao .l2{display:block;font-size:clamp(14px,4.3vw,18px);margin-top:2px}
-  .no-coracao strong{display:inline-block;margin-top:6px;background:var(--laranja);color:var(--azul);font-size:clamp(19px,6.2vw,28px);letter-spacing:-.3px;padding:3px 8px 2px;border-radius:6px;transform:rotate(-3deg);box-shadow:0 6px 14px rgba(0,0,0,.35);animation:balanco 3s ease-in-out infinite}
+  .no-coracao .l1{display:flex;align-items:center;justify-content:center;gap:4px;font-size:clamp(12.5px,3.85vw,16px);white-space:nowrap}
+  .no-coracao .l1 svg{width:1.15em;height:1.15em;fill:var(--amarelo);animation:bater 1.1s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(255,196,0,.6))}
+  .no-coracao .l2{display:block;font-size:clamp(12.5px,3.85vw,16px);margin-top:2px}
+  .no-coracao strong{display:inline-block;margin-top:6px;background:#fff;color:var(--vermelho);border:2px solid var(--amarelo);font-size:clamp(17px,5.4vw,23px);letter-spacing:-.5px;padding:3px 8px;border-radius:8px;transform:rotate(-3deg);box-shadow:0 6px 14px rgba(0,0,0,.35);animation:balanco 3s ease-in-out infinite}
   @keyframes bater{0%,40%,100%{transform:scale(1)}15%{transform:scale(1.3)}28%{transform:scale(1.12)}}
   @keyframes balanco{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(1deg) scale(1.04)}}
 
   /* elementos flutuantes */
   .flutua{position:absolute;pointer-events:auto;cursor:pointer;translate:var(--px,0) var(--py,0);transition:translate .25s ease-out;z-index:3}
   .flutua img{width:100%}
-  .relogio-1{width:38px;left:-8px;top:6px}
-  .relogio-1 img{animation:boiar 3.4s ease-in-out infinite, tremer 2.2s ease-in-out infinite}
-  .relogio-2{width:40px;right:0;top:6px}
-  .relogio-2 img{animation:boiar 3.8s ease-in-out infinite .6s, tremer 2.2s ease-in-out infinite 1.1s}
+  .presente-1{width:32px;left:-8px;top:168px}
+  .presente-1 img{animation:boiar 3.4s ease-in-out infinite, tremer 2.2s ease-in-out infinite}
+  .presente-2{width:40px;right:-4px;top:50px}
+  .presente-2 img{animation:boiar 3.8s ease-in-out infinite .6s, tremer 2.2s ease-in-out infinite 1.1s}
   .flutua.toca img{animation:tremer-forte .5s linear 2}
-  .brilho{position:absolute;width:10px;height:10px;background:var(--laranja);transform:rotate(45deg);border-radius:2px;opacity:0;animation:piscar 2.6s ease-in-out infinite;pointer-events:none}
+  .brilho{position:absolute;width:10px;height:10px;background:var(--amarelo);transform:rotate(45deg);border-radius:2px;opacity:0;animation:piscar 2.6s ease-in-out infinite;pointer-events:none}
   .brilho.b1{left:22%;top:10px}
   .brilho.b2{right:10%;top:70px;animation-delay:.9s;width:7px;height:7px}
   .brilho.b3{left:8%;top:92px;animation-delay:1.7s;width:6px;height:6px;background:#fff}
@@ -74,10 +88,10 @@
   @keyframes piscar{0%,100%{opacity:0;transform:rotate(45deg) scale(.4)}50%{opacity:1;transform:rotate(45deg) scale(1)}}
 
   /* ===== FAIXA CORRENDO ===== */
-  .faixa{margin:8px -14px 0;background:var(--laranja);overflow:hidden;transform:rotate(-1.5deg);box-shadow:0 6px 16px rgba(0,0,0,.3)}
-  .faixa .trilho{display:flex;width:max-content;animation:correr 22s linear infinite}
-  .faixa span{white-space:nowrap;font-weight:900;font-size:14px;color:var(--azul);text-transform:uppercase;padding:8px 0;letter-spacing:.3px}
-  .faixa span b{color:#fff}
+  .faixa{margin:10px -14px 0;background:var(--vermelho);border:solid var(--amarelo);border-width:2px 0;overflow:hidden;transform:rotate(-1.5deg);box-shadow:0 6px 16px rgba(0,0,0,.3)}
+  .faixa .trilho{display:flex;width:max-content;animation:correr 26s linear infinite}
+  .faixa span{white-space:nowrap;font-weight:900;font-size:13.5px;color:#fff;text-transform:uppercase;padding:7px 0;letter-spacing:.3px}
+  .faixa span b{color:var(--amarelo)}
   .faixa span::after{content:"★";color:#fff;margin:0 14px}
   @keyframes correr{to{transform:translateX(-50%)}}
 
@@ -89,12 +103,12 @@
   @keyframes selo{0%,100%{transform:rotate(12deg) translateY(0)}50%{transform:rotate(4deg) translateY(-6px)}}
   @keyframes girar{from{transform:rotate(12deg) scale(1)}50%{transform:rotate(200deg) scale(1.25)}to{transform:rotate(372deg) scale(1)}}
 
-  .form{padding:16px 14px 14px}
+  .form{padding:20px 14px 14px}
   .form h1{font-size:19px;font-weight:900;color:var(--azul);line-height:1.1;text-transform:uppercase;max-width:76%}
-  .form h1 em{font-style:normal;color:var(--laranja)}
+  .form h1 em{font-style:italic;color:var(--vermelho)}
   .progresso{display:flex;align-items:center;gap:8px;margin:8px 0 12px;font-size:12px;font-weight:800;color:var(--cinza)}
   .progresso .barra{flex:1;height:7px;background:#e8eaf3;border-radius:9px;overflow:hidden}
-  .progresso .barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--laranja),#ffb547);border-radius:9px;transition:width .35s cubic-bezier(.3,1.4,.5,1)}
+  .progresso .barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--vermelho),var(--amarelo));border-radius:9px;transition:width .35s cubic-bezier(.3,1.4,.5,1)}
   .progresso.cheio{color:var(--verde)}
   .progresso.cheio .barra i{background:var(--verde)}
 
@@ -104,7 +118,7 @@
   .campo label::after{content:" *";color:var(--erro)}
   .campo input{width:100%;font:inherit;font-size:16px;font-weight:500;padding:21px 26px 7px 10px;height:50px;border:2px solid #d9dcea;border-radius:12px;background:#f7f8fc;color:var(--texto);outline:none;transition:border-color .15s,background .15s,box-shadow .15s}
   .campo input::placeholder{color:#a3a8bd}
-  .campo input:focus{border-color:var(--laranja);background:#fff;box-shadow:0 0 0 4px rgba(254,146,0,.15)}
+  .campo input:focus{border-color:var(--amarelo);background:#fff;box-shadow:0 0 0 4px rgba(255,196,0,.22)}
   .campo::after{content:"";position:absolute;right:7px;top:16px;width:17px;height:17px;border-radius:50%;background:var(--verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round' d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
   .campo.ok::after{transform:scale(1)}
   .linha .campo input{padding-right:8px}
@@ -120,13 +134,13 @@
   .botao{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:52px;border:0;border-radius:14px;font:inherit;font-size:16px;font-weight:900;text-transform:uppercase;letter-spacing:.3px;color:#fff;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.2);transition:transform .08s,box-shadow .08s,filter .2s;-webkit-tap-highlight-color:transparent}
   .botao:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
   .botao svg{width:22px;height:22px;flex:0 0 22px;fill:#fff}
-  .botao.vendedor{background:var(--verde)}
-  .botao.loja{background:var(--azul-2)}
+  .botao.vendedor{background:linear-gradient(180deg,#22ab54,#0c7f36)}
+  .botao.loja{background:var(--azul-2);border:2px solid var(--amarelo)}
   .botao::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:reflexo 3.2s ease-in-out infinite}
   .botao.loja::before{animation-delay:1.6s}
   @keyframes reflexo{0%,60%{left:-60%}100%{left:130%}}
   .botao .cadeado{display:none}
-  .form.travado .botao{background:#c5c9d8;color:#eef0f7;box-shadow:0 5px 0 #a9aec2;cursor:not-allowed}
+  .form.travado .botao{border:0;background:#c5c9d8;color:#eef0f7;box-shadow:0 5px 0 #a9aec2;cursor:not-allowed}
   .form.travado .botao::before{display:none}
   .form.travado .botao svg:not(.cadeado){display:none}
   .form.travado .botao .cadeado{display:block}
@@ -138,11 +152,15 @@
   .lgpd{font-size:11px;color:var(--cinza);text-align:center;margin-top:10px}
 
   /* ===== ABAIXO DA DOBRA ===== */
-  .doze{width:78%;margin:26px auto 0;animation:pulsar 3s ease-in-out infinite}
+  .vezes{margin:30px auto 0;text-align:center;color:#fff;font-weight:900;text-transform:uppercase;line-height:1}
+  .vezes .v1{display:block;font-size:19px;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+  .vezes .v2{display:block;font-style:italic;font-size:116px;line-height:.98;letter-spacing:-.05em;color:var(--amarelo);text-shadow:0 5px 0 #b33a00,0 14px 24px rgba(0,0,0,.45)}
+  .vezes .v3{display:inline-block;margin-top:6px;font-size:21px;background:var(--azul);border:3px solid var(--amarelo);border-radius:12px;padding:8px 20px;transform:rotate(-2.5deg);box-shadow:0 8px 18px rgba(0,0,0,.4)}
   .titulo-secao{color:#fff;text-align:center;font-weight:900;font-size:21px;letter-spacing:.4px;margin:26px 0 2px;text-transform:uppercase}
-  .titulo-secao em{font-style:normal;color:var(--laranja)}
-  .sub-secao{color:#c9cdf5;text-align:center;font-size:13px}
+  .titulo-secao em{font-style:italic;color:var(--amarelo)}
+  .sub-secao{color:#ffdcdc;text-align:center;font-size:13px}
 
+  .grupo{margin-top:20px;display:table;background:var(--azul);color:#fff;border:2px solid var(--amarelo);font-size:14px;font-weight:900;text-transform:uppercase;padding:5px 14px;transform:rotate(-1.5deg);box-shadow:0 5px 12px rgba(0,0,0,.35)}
   .ofertas{display:grid;gap:10px;margin-top:12px}
   .oferta{position:relative;display:flex;align-items:stretch;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,20,.3);cursor:pointer;transition:transform .2s;-webkit-tap-highlight-color:transparent}
   .oferta:active{transform:scale(.97)}
@@ -151,14 +169,15 @@
   .oferta:nth-child(3)::after{animation-delay:3.2s}
   @keyframes brilhar{0%,70%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
   .oferta .nome{flex:1;padding:12px 10px 12px 14px;display:flex;flex-direction:column;justify-content:center}
-  .oferta .nome b{font-size:16px;font-weight:900;color:var(--azul);text-transform:uppercase;line-height:1.1}
+  .oferta .nome b{font-size:15px;font-weight:900;color:var(--azul);text-transform:uppercase;line-height:1.1}
   .oferta .nome small{font-size:12px;color:var(--cinza);margin-top:3px}
-  .oferta .preco{flex:0 0 44%;background:var(--laranja);color:#fff;padding:10px 8px 10px 14px;text-align:center;display:flex;flex-direction:column;justify-content:center;clip-path:polygon(10% 0,100% 0,100% 100%,0 100%)}
+  .oferta .preco{position:relative;flex:0 0 46%;background:linear-gradient(180deg,#cd1822,#7a0810);color:#fff;padding:20px 8px 10px 14px;text-align:center;display:flex;flex-direction:column;justify-content:center;clip-path:polygon(10% 0,100% 0,100% 100%,0 100%)}
+  .preco .neve-topo{top:-8px;height:22px;filter:none}
   .preco .de{font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
-  .preco .valor{font-weight:900;font-size:30px;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .preco .valor{font-weight:900;font-style:italic;letter-spacing:-.03em;color:var(--amarelo);text-shadow:0 2px 0 #5d050b;font-size:29px;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
   .preco .valor sup{font-size:13px;vertical-align:top;position:relative;top:4px;margin-right:2px}
   .preco .un{font-size:12px;font-weight:800}
-  .preco .valor.longo{font-size:23px}
+  .preco .valor.longo{font-size:24px}
   .oferta:nth-child(4)::after{animation-delay:4.4s}
   .loja-cartao span{display:block}
 
@@ -167,13 +186,13 @@
   .loja-cartao.visivel img{transform:scale(1.08)}
   .loja-cartao .foto{overflow:hidden}
   .loja-cartao .info{display:flex;gap:12px;align-items:center;padding:12px 14px}
-  .pino{flex:0 0 38px;height:38px;border-radius:50%;background:var(--laranja);display:grid;place-items:center;animation:quicar 2s ease-in-out infinite}
+  .pino{flex:0 0 38px;height:38px;border-radius:50%;background:var(--vermelho);display:grid;place-items:center;animation:quicar 2s ease-in-out infinite}
   .pino svg{width:20px;height:20px;fill:#fff}
   @keyframes quicar{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
   .loja-cartao strong{display:block;font-size:16px;font-weight:800;color:var(--azul)}
   .loja-cartao span{font-size:13px;color:var(--cinza)}
 
-  .rodape{color:#aab0e6;font-size:11px;text-align:center;margin-top:22px;line-height:1.5}
+  .rodape{color:#ffd9d9;font-size:11px;text-align:center;margin-top:22px;line-height:1.5}
   .rodape b{color:#fff}
 
   /* revelar ao rolar */
@@ -181,10 +200,10 @@
   .revelar.visivel{opacity:1;transform:none}
 
   /* botão fixo para voltar ao formulário */
-  .cta-fixo{position:fixed;left:50%;bottom:14px;z-index:20;transform:translate(-50%,120px);width:calc(100% - 28px);max-width:412px;height:52px;border:0;border-radius:14px;background:var(--laranja);color:var(--azul);font:inherit;font-weight:900;font-size:16px;text-transform:uppercase;box-shadow:0 10px 24px rgba(0,0,0,.4);cursor:pointer;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+  .cta-fixo{position:fixed;left:50%;bottom:14px;z-index:20;transform:translate(-50%,120px);width:calc(100% - 28px);max-width:412px;height:52px;border:0;border-radius:14px;background:var(--amarelo);color:var(--azul);font:inherit;font-weight:900;font-size:16px;text-transform:uppercase;box-shadow:0 10px 24px rgba(0,0,0,.4);cursor:pointer;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
   .cta-fixo.mostrar{transform:translate(-50%,0)}
 
-  @media (min-height:820px){ .logo{width:66px} .relogio-1,.relogio-2{width:48px} }
+  @media (min-height:820px){ .logo{width:66px} .presente-1,.presente-2{width:44px} .presente-1{width:36px} }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
     .revelar{opacity:1;transform:none}
@@ -192,17 +211,21 @@
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><path id="neve-forma" fill="#fff" d="M8 34C6 14 40 6 80 10C140 0 200 8 260 6C330 0 420 8 480 5C540 4 596 10 592 34C590 48 570 46 562 36C552 26 540 34 534 46C526 62 506 60 500 44C492 28 470 32 456 34C430 38 420 56 404 50C392 44 380 30 350 34C310 38 300 60 280 54C262 48 250 32 220 34C190 36 186 50 170 50C150 50 146 32 120 34C96 36 92 60 72 58C52 56 56 38 40 38C28 38 10 52 8 34Z"/></svg>
+<div class="festao" aria-hidden="true"><i></i><i></i></div>
+<div class="bokeh" aria-hidden="true"></div>
+<canvas id="neve" aria-hidden="true"></canvas>
 <main class="pagina">
 
   <!-- TOPO COMPACTO -->
   <header class="hero" id="hero">
     <i class="brilho b1"></i><i class="brilho b2"></i><i class="brilho b3"></i><i class="brilho b4"></i>
-    <span class="flutua relogio-1" data-par="1.2"><img src="img/relogio-1.webp" alt="" width="140" height="118"></span>
-    <span class="flutua relogio-2" data-par="-1"><img src="img/relogio-2.webp" alt="" width="140" height="136"></span>
+    <span class="flutua presente-1" data-par="1.2"><img src="img/presente.webp" alt="" width="150" height="154"></span>
+    <span class="flutua presente-2" data-par="-1"><img src="img/presente.webp" alt="" width="150" height="154"></span>
     <div class="chamada">
       <div class="esq">
-        <img class="agora" src="img/agora.webp" alt="Agora ou nunca" width="420" height="360">
-        <img class="data" src="img/data-1212.webp" alt="12/12" width="420" height="147">
+        <img class="natal" src="img/natal.webp" alt="Natal do Preço Baixo" width="640" height="398">
+        <span class="data">DE <b>22 A 26/12</b></span>
       </div>
       <div class="dir">
         <img class="logo" src="img/logo.webp" alt="Simplifique Home Center" width="260" height="268">
@@ -215,15 +238,16 @@
     </div>
   </header>
 
-  <div class="faixa" aria-label="Pisos tipo A a partir de R$ 19,99 o m², argamassa a partir de R$ 11,99, cerâmica grande formato a partir de R$ 29,99 o m², ar-condicionado 12.000 BTUs por R$ 1.999,99, toda a loja em até 12x sem juros">
+  <div class="faixa" aria-label="Natal do Preço Baixo: cerâmica tipo A por R$ 22,90 o m², porcelanato por R$ 29,90 o m², ar-condicionado 12.000 BTUs por R$ 2.199,90, Smart TV 32 polegadas por R$ 999,90. Cobrimos qualquer orçamento">
     <div class="trilho" aria-hidden="true">
-      <span>Pisos tipo A <b>R$ 19,99 m²</b></span><span>Argamassa <b>R$ 11,99</b></span><span>Cerâmica grande formato <b>R$ 29,99 m²</b></span><span>Ar-condicionado 12.000 BTUs <b>R$ 1.999,99</b></span><span>Toda a loja em <b>12x sem juros</b></span><span><b>Cobrimos</b> qualquer orçamento</span>
-      <span>Pisos tipo A <b>R$ 19,99 m²</b></span><span>Argamassa <b>R$ 11,99</b></span><span>Cerâmica grande formato <b>R$ 29,99 m²</b></span><span>Ar-condicionado 12.000 BTUs <b>R$ 1.999,99</b></span><span>Toda a loja em <b>12x sem juros</b></span><span><b>Cobrimos</b> qualquer orçamento</span>
+      <span>Natal do preço <b>baixo</b></span><span>Cerâmica tipo A <b>R$ 22,90 m²</b></span><span>Porcelanato <b>R$ 29,90 m²</b></span><span>Ar-condicionado 12.000 BTUs <b>R$ 2.199,90</b></span><span>Smart TV 32" <b>R$ 999,90</b></span><span><b>Cobrimos</b> qualquer orçamento</span>
+      <span>Natal do preço <b>baixo</b></span><span>Cerâmica tipo A <b>R$ 22,90 m²</b></span><span>Porcelanato <b>R$ 29,90 m²</b></span><span>Ar-condicionado 12.000 BTUs <b>R$ 2.199,90</b></span><span>Smart TV 32" <b>R$ 999,90</b></span><span><b>Cobrimos</b> qualquer orçamento</span>
     </div>
   </div>
 
   <!-- FORMULÁRIO (obrigatório) + BOTÕES -->
   <section class="cartao form-wrap" id="formulario">
+    <svg class="neve-topo" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><use href="#neve-forma"/></svg>
     <img class="selo" id="selo" src="img/selo-orcamento.webp" alt="Cobrimos qualquer orçamento" width="260" height="263">
     <form class="form travado" id="form" novalidate autocomplete="on">
       <h1>Garanta seu <em>orçamento</em> agora</h1>
@@ -269,28 +293,69 @@
     </form>
   </section>
 
-  <!-- ABAIXO: 12X, OFERTAS, LOJA -->
-  <img class="doze revelar" src="img/12x.webp" alt="Toda a loja em até 12x sem juros" width="480" height="393" loading="lazy">
+  <!-- ABAIXO: 10X, OFERTAS, LOJA -->
+  <p class="vezes revelar"><span class="v1">Ofertas de Natal em até</span><span class="v2">10x</span><span class="v3">Sem juros</span></p>
 
-  <h2 class="titulo-secao revelar">Ofertas <em>imperdíveis</em></h2>
+  <h2 class="titulo-secao revelar">Ofertas de <em>Natal</em></h2>
   <p class="sub-secao revelar">Só na Simplifique Itapipoca · toque para pedir</p>
 
+  <h3 class="grupo">Pisos e porcelanatos</h3>
   <section class="ofertas">
     <article class="oferta revelar" tabindex="0">
-      <div class="nome"><b>Pisos tipo A</b><small>Qualidade de primeira linha</small></div>
-      <div class="preco"><span class="de">A partir de</span><span class="valor"><sup>R$</sup><span class="conta" data-valor="19.99">19,99</span></span><span class="un">o m²</span></div>
+      <div class="nome"><b>Cerâmica Araripe Cinza</b><small>Cerbras · 46x46 cm · Tipo&nbsp;A</small></div>
+      <div class="preco"><svg class="neve-topo" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><use href="#neve-forma"/></svg><span class="de">Por apenas</span><span class="valor"><sup>R$</sup><span class="conta" data-valor="22.90">22,90</span></span><span class="un">o m²</span></div>
     </article>
     <article class="oferta revelar" tabindex="0">
-      <div class="nome"><b>Argamassa</b><small>Para assentar seu piso</small></div>
-      <div class="preco"><span class="de">A partir de</span><span class="valor"><sup>R$</sup><span class="conta" data-valor="11.99">11,99</span></span><span class="un">a unidade</span></div>
+      <div class="nome"><b>Piso branco Cercamp</b><small>46x46 cm · Tipo&nbsp;A</small></div>
+      <div class="preco"><svg class="neve-topo" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><use href="#neve-forma"/></svg><span class="de">Por apenas</span><span class="valor"><sup>R$</sup><span class="conta" data-valor="23.90">23,90</span></span><span class="un">o m²</span></div>
     </article>
     <article class="oferta revelar" tabindex="0">
-      <div class="nome"><b>Cerâmica grande formato</b><small>Tipo A, retificada</small></div>
-      <div class="preco"><span class="de">A partir de</span><span class="valor"><sup>R$</sup><span class="conta" data-valor="29.99">29,99</span></span><span class="un">o m²</span></div>
+      <div class="nome"><b>Porcelanato Cerbras</b><small>30x61 cm · Tipo&nbsp;A</small></div>
+      <div class="preco"><svg class="neve-topo" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><use href="#neve-forma"/></svg><span class="de">Por apenas</span><span class="valor"><sup>R$</sup><span class="conta" data-valor="29.90">29,90</span></span><span class="un">o m²</span></div>
     </article>
     <article class="oferta revelar" tabindex="0">
-      <div class="nome"><b>Ar-condicionado</b><small>12.000 BTUs Inverter</small></div>
-      <div class="preco"><span class="de">Por apenas</span><span class="valor longo"><sup>R$</sup><span class="conta" data-valor="1999.99">1.999,99</span></span><span class="un">a unidade</span></div>
+      <div class="nome"><b>Cerâmica Cimentcolor Cinza</b><small>Formigres · 61x61 cm · Tipo&nbsp;A</small></div>
+      <div class="preco"><svg class="neve-topo" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><use href="#neve-forma"/></svg><span class="de">Por apenas</span><span class="valor"><sup>R$</sup><span class="conta" data-valor="34.90">34,90</span></span><span class="un">o m²</span></div>
+    </article>
+    <article class="oferta revelar" tabindex="0">
+      <div class="nome"><b>Cerâmica Aspen White</b><small>Ceral · 61,5x61,5 cm · Tipo&nbsp;A</small></div>
+      <div class="preco"><svg class="neve-topo" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><use href="#neve-forma"/></svg><span class="de">Por apenas</span><span class="valor"><sup>R$</sup><span class="conta" data-valor="34.90">34,90</span></span><span class="un">o m²</span></div>
+    </article>
+    <article class="oferta revelar" tabindex="0">
+      <div class="nome"><b>Cerâmica Pisano Neutral</b><small>Ceral · 61,5x61,5 cm · Tipo&nbsp;A</small></div>
+      <div class="preco"><svg class="neve-topo" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><use href="#neve-forma"/></svg><span class="de">Por apenas</span><span class="valor"><sup>R$</sup><span class="conta" data-valor="34.90">34,90</span></span><span class="un">o m²</span></div>
+    </article>
+    <article class="oferta revelar" tabindex="0">
+      <div class="nome"><b>Porcelanato Calacata Oro</b><small>Cerbras · 70x70 cm · Tipo&nbsp;A</small></div>
+      <div class="preco"><svg class="neve-topo" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><use href="#neve-forma"/></svg><span class="de">Por apenas</span><span class="valor"><sup>R$</sup><span class="conta" data-valor="49.90">49,90</span></span><span class="un">o m²</span></div>
+    </article>
+    <article class="oferta revelar" tabindex="0">
+      <div class="nome"><b>Porcelanato Technatto White</b><small>Cerbras · 94,5x94,5 cm · Tipo&nbsp;A</small></div>
+      <div class="preco"><svg class="neve-topo" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><use href="#neve-forma"/></svg><span class="de">Por apenas</span><span class="valor"><sup>R$</sup><span class="conta" data-valor="59.90">59,90</span></span><span class="un">o m²</span></div>
+    </article>
+  </section>
+
+  <h3 class="grupo">Para a casa</h3>
+  <section class="ofertas">
+    <article class="oferta revelar" tabindex="0">
+      <div class="nome"><b>Ar-condicionado Inverter</b><small>Vertys · 12.000 BTUs</small></div>
+      <div class="preco"><svg class="neve-topo" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><use href="#neve-forma"/></svg><span class="de">Por apenas</span><span class="valor longo"><sup>R$</sup><span class="conta" data-valor="2199.90">2.199,90</span></span><span class="un">a unidade</span></div>
+    </article>
+    <article class="oferta revelar" tabindex="0">
+      <div class="nome"><b>Smart TV 32"</b><small>Philco</small></div>
+      <div class="preco"><svg class="neve-topo" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><use href="#neve-forma"/></svg><span class="de">Por apenas</span><span class="valor"><sup>R$</sup><span class="conta" data-valor="999.90">999,90</span></span><span class="un">a unidade</span></div>
+    </article>
+    <article class="oferta revelar" tabindex="0">
+      <div class="nome"><b>Ventilador de mesa Breeze</b><small>Elgin · 40 cm</small></div>
+      <div class="preco"><svg class="neve-topo" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><use href="#neve-forma"/></svg><span class="de">Por apenas</span><span class="valor"><sup>R$</sup><span class="conta" data-valor="149.90">149,90</span></span><span class="un">a unidade</span></div>
+    </article>
+    <article class="oferta revelar" tabindex="0">
+      <div class="nome"><b>Sanduicheira Grill Inox</b><small>WAP</small></div>
+      <div class="preco"><svg class="neve-topo" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><use href="#neve-forma"/></svg><span class="de">Por apenas</span><span class="valor"><sup>R$</sup><span class="conta" data-valor="99.90">99,90</span></span><span class="un">a unidade</span></div>
+    </article>
+    <article class="oferta revelar" tabindex="0">
+      <div class="nome"><b>Tinta Hplus Branco Neve</b><small>Hidracor · 15 litros</small></div>
+      <div class="preco"><svg class="neve-topo" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><use href="#neve-forma"/></svg><span class="de">Por apenas</span><span class="valor"><sup>R$</sup><span class="conta" data-valor="89.90">89,90</span></span><span class="un">a unidade</span></div>
     </article>
   </section>
 
@@ -301,14 +366,14 @@
       <div>
         <strong>Simplifique Home Center Itapipoca</strong>
         <span>Rua Antônio de Oliveira Guimarães, 1200 – Fazendinha, Itapipoca - CE</span>
-        <span>Sexta e sábado (até 14h) · rota no botão "Ir até a loja"</span>
+        <span><b>22 e 23/12:</b> das 8h às 19h · <b>24/12:</b> até as 14h</span>
       </div>
     </div>
   </section>
 
   <footer class="rodape">
     <b>Simplifique Home Center · Itapipoca/CE</b><br>
-    *Ofertas válidas na loja de Itapipoca enquanto durarem os estoques. Parcelamento em até 12x sem juros e cobertura de orçamento sujeitos às condições da loja. Imagens ilustrativas.
+    *Ofertas válidas na loja de Itapipoca de 22 a 26/12/2026 ou enquanto durar o estoque. Parcelamento em até 10x sem juros e cobertura de orçamento sujeitos às condições da loja. Imagens ilustrativas.
   </footer>
 </main>
 
@@ -621,6 +686,23 @@ var CONFIG = {
   } else {
     document.querySelectorAll('.revelar').forEach(function(x){ x.classList.add('visivel'); });
   }
+})();
+</script>
+<script>
+/* Neve do Natal (só visual) */
+(function(){
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var cv = document.getElementById('neve'), c = cv.getContext('2d'), W, H, d = Math.min(window.devicePixelRatio || 1, 2), f = [], ult = 0;
+  function medir(){ W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; c.setTransform(d,0,0,d,0,0); }
+  medir(); window.addEventListener('resize', medir);
+  for (var i = 0; i < 55; i++) { var z = Math.random(); f.push({x:Math.random(), y:Math.random(), r:.7 + z*z*2.6, v:22 + z*48, a:5 + Math.random()*14, w:.5 + Math.random()*1.2, p:Math.random()*6.28, o:.45 + z*.45}); }
+  function quadro(t){
+    requestAnimationFrame(quadro);
+    if (t - ult < 32) return; ult = t; t /= 1000;
+    c.clearRect(0,0,W,H); c.fillStyle = '#fff';
+    f.forEach(function(q){ c.globalAlpha = q.o; c.beginPath(); c.arc(q.x*W + Math.sin(t*q.w + q.p)*q.a, (q.y*H + q.v*t) % (H + 12) - 6, q.r, 0, 6.283); c.fill(); });
+  }
+  requestAnimationFrame(quadro);
 })();
 </script>
 </body>
