@@ -195,6 +195,34 @@
   .rodape{color:#ffd9d9;font-size:11px;text-align:center;margin-top:22px;line-height:1.5}
   .rodape b{color:#fff}
 
+  /* ===== CARROSSEL DE OFERTAS ===== */
+  .carrossel{margin:20px -14px 0}
+  .topo-car{display:flex;align-items:center;justify-content:space-between;padding:0 14px}
+  .topo-car .grupo{margin:0}
+  .setas{display:flex;gap:8px}
+  .seta{width:40px;height:40px;border-radius:50%;border:2px solid var(--amarelo);background:var(--azul);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.35);-webkit-tap-highlight-color:transparent}
+  .seta:active{transform:scale(.92)}
+  .seta svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+  .seta.volta svg{transform:scaleX(-1)}
+  .trilha{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 14px 38px;margin-bottom:-20px;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  .trilha::-webkit-scrollbar{display:none}
+  .slide.oferta{flex:0 0 72%;max-width:290px;flex-direction:column;scroll-snap-align:center;border:3px solid var(--amarelo);border-radius:18px}
+  .slide.oferta::after{display:none}
+  .slide .foto-prod{background:#fff;aspect-ratio:4/3;overflow:hidden}
+  .slide .foto-prod img{width:100%;height:100%;object-fit:cover}
+  .slide.oferta .nome{flex:1 0 auto;padding:10px 12px 18px;justify-content:flex-start;text-align:center;border-top:1px solid #e6e8f0}
+  .slide.oferta .nome b{font-size:15.5px;min-height:2.2em;display:grid;place-items:center}
+  .slide.oferta .preco{flex:0 0 auto;clip-path:none;padding:20px 8px 12px}
+  .slide .preco .neve-topo{top:-11px;height:26px}
+  .slide .preco .valor{font-size:40px;margin:2px 0 4px}
+  .slide .preco .valor.longo{font-size:37px}
+  .slide .preco .valor sup{font-size:16px;top:5px}
+  .slide .preco .valor em{font-size:14px;letter-spacing:0;color:#fff;text-shadow:none}
+  .slide .preco .un{font-size:14px}
+  .pontos{position:relative;display:flex;justify-content:center;gap:7px}
+  .pontos i{width:8px;height:8px;border-radius:9px;background:rgba(255,255,255,.4);transition:width .25s,background .25s}
+  .pontos i.on{width:22px;background:var(--amarelo)}
+
   /* revelar ao rolar */
   .revelar{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.3,1.2)}
   .revelar.visivel{opacity:1;transform:none}
@@ -299,64 +327,83 @@
   <h2 class="titulo-secao revelar">Ofertas de <em>Natal</em></h2>
   <p class="sub-secao revelar">Só na Simplifique Itapipoca · toque para pedir</p>
 
-  <h3 class="grupo">Pisos e porcelanatos</h3>
-  <section class="ofertas">
-    <article class="oferta revelar" tabindex="0">
-      <div class="nome"><b>Cerâmica Araripe Cinza</b><small>Cerbras · 46x46 cm · Tipo&nbsp;A</small></div>
-      <div class="preco"><svg class="neve-topo" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><use href="#neve-forma"/></svg><span class="de">Por apenas</span><span class="valor"><sup>R$</sup><span class="conta" data-valor="22.90">22,90</span></span><span class="un">o m²</span></div>
-    </article>
-    <article class="oferta revelar" tabindex="0">
-      <div class="nome"><b>Piso branco Cercamp</b><small>46x46 cm · Tipo&nbsp;A</small></div>
-      <div class="preco"><svg class="neve-topo" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><use href="#neve-forma"/></svg><span class="de">Por apenas</span><span class="valor"><sup>R$</sup><span class="conta" data-valor="23.90">23,90</span></span><span class="un">o m²</span></div>
-    </article>
-    <article class="oferta revelar" tabindex="0">
-      <div class="nome"><b>Porcelanato Cerbras</b><small>30x61 cm · Tipo&nbsp;A</small></div>
-      <div class="preco"><svg class="neve-topo" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><use href="#neve-forma"/></svg><span class="de">Por apenas</span><span class="valor"><sup>R$</sup><span class="conta" data-valor="29.90">29,90</span></span><span class="un">o m²</span></div>
-    </article>
-    <article class="oferta revelar" tabindex="0">
-      <div class="nome"><b>Cerâmica Cimentcolor Cinza</b><small>Formigres · 61x61 cm · Tipo&nbsp;A</small></div>
-      <div class="preco"><svg class="neve-topo" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><use href="#neve-forma"/></svg><span class="de">Por apenas</span><span class="valor"><sup>R$</sup><span class="conta" data-valor="34.90">34,90</span></span><span class="un">o m²</span></div>
-    </article>
-    <article class="oferta revelar" tabindex="0">
-      <div class="nome"><b>Cerâmica Aspen White</b><small>Ceral · 61,5x61,5 cm · Tipo&nbsp;A</small></div>
-      <div class="preco"><svg class="neve-topo" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><use href="#neve-forma"/></svg><span class="de">Por apenas</span><span class="valor"><sup>R$</sup><span class="conta" data-valor="34.90">34,90</span></span><span class="un">o m²</span></div>
-    </article>
-    <article class="oferta revelar" tabindex="0">
-      <div class="nome"><b>Cerâmica Pisano Neutral</b><small>Ceral · 61,5x61,5 cm · Tipo&nbsp;A</small></div>
-      <div class="preco"><svg class="neve-topo" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><use href="#neve-forma"/></svg><span class="de">Por apenas</span><span class="valor"><sup>R$</sup><span class="conta" data-valor="34.90">34,90</span></span><span class="un">o m²</span></div>
-    </article>
-    <article class="oferta revelar" tabindex="0">
-      <div class="nome"><b>Porcelanato Calacata Oro</b><small>Cerbras · 70x70 cm · Tipo&nbsp;A</small></div>
-      <div class="preco"><svg class="neve-topo" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><use href="#neve-forma"/></svg><span class="de">Por apenas</span><span class="valor"><sup>R$</sup><span class="conta" data-valor="49.90">49,90</span></span><span class="un">o m²</span></div>
-    </article>
-    <article class="oferta revelar" tabindex="0">
-      <div class="nome"><b>Porcelanato Technatto White</b><small>Cerbras · 94,5x94,5 cm · Tipo&nbsp;A</small></div>
-      <div class="preco"><svg class="neve-topo" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><use href="#neve-forma"/></svg><span class="de">Por apenas</span><span class="valor"><sup>R$</sup><span class="conta" data-valor="59.90">59,90</span></span><span class="un">o m²</span></div>
-    </article>
+  <section class="carrossel revelar" aria-roledescription="carrossel" aria-label="Pisos e porcelanatos">
+    <div class="topo-car"><h3 class="grupo">Pisos e porcelanatos</h3><div class="setas"><button type="button" class="seta volta" aria-label="Oferta anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="seta vai" aria-label="Próxima oferta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+    <div class="trilha">
+      <article class="oferta slide" tabindex="0">
+        <div class="foto-prod"><img src="img/ofertas/araripe.webp" alt="Cerâmica Araripe Cinza, Cerbras · 46x46 cm · Tipo A" width="600" height="450" loading="lazy" draggable="false"></div>
+        <div class="nome"><b>Cerâmica Araripe Cinza</b><small>Cerbras · 46x46 cm · Tipo&nbsp;A</small></div>
+        <div class="preco"><svg class="neve-topo" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><use href="#neve-forma"/></svg><span class="de">Por apenas</span><span class="valor"><sup>R$</sup>22,90 <em>o m²</em></span><span class="un">ou 10x de R$ 2,29</span></div>
+      </article>
+      <article class="oferta slide" tabindex="0">
+        <div class="foto-prod"><img src="img/ofertas/cercamp.webp" alt="Piso branco Cercamp, 46x46 cm · Tipo A" width="600" height="450" loading="lazy" draggable="false"></div>
+        <div class="nome"><b>Piso branco Cercamp</b><small>46x46 cm · Tipo&nbsp;A</small></div>
+        <div class="preco"><svg class="neve-topo" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><use href="#neve-forma"/></svg><span class="de">Por apenas</span><span class="valor"><sup>R$</sup>23,90 <em>o m²</em></span><span class="un">ou 10x de R$ 2,39</span></div>
+      </article>
+      <article class="oferta slide" tabindex="0">
+        <div class="foto-prod"><img src="img/ofertas/porcelanato-30x61.webp" alt="Porcelanato Cerbras, 30x61 cm · Tipo A" width="600" height="450" loading="lazy" draggable="false"></div>
+        <div class="nome"><b>Porcelanato Cerbras</b><small>30x61 cm · Tipo&nbsp;A</small></div>
+        <div class="preco"><svg class="neve-topo" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><use href="#neve-forma"/></svg><span class="de">Por apenas</span><span class="valor"><sup>R$</sup>29,90 <em>o m²</em></span><span class="un">ou 10x de R$ 2,99</span></div>
+      </article>
+      <article class="oferta slide" tabindex="0">
+        <div class="foto-prod"><img src="img/ofertas/cimentcolor.webp" alt="Cerâmica Cimentcolor Cinza, Formigres · 61x61 cm · Tipo A" width="600" height="450" loading="lazy" draggable="false"></div>
+        <div class="nome"><b>Cerâmica Cimentcolor Cinza</b><small>Formigres · 61x61 cm · Tipo&nbsp;A</small></div>
+        <div class="preco"><svg class="neve-topo" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><use href="#neve-forma"/></svg><span class="de">Por apenas</span><span class="valor"><sup>R$</sup>34,90 <em>o m²</em></span><span class="un">ou 10x de R$ 3,49</span></div>
+      </article>
+      <article class="oferta slide" tabindex="0">
+        <div class="foto-prod"><img src="img/ofertas/aspen.webp" alt="Cerâmica Aspen White, Ceral · 61,5x61,5 cm · Tipo A" width="600" height="450" loading="lazy" draggable="false"></div>
+        <div class="nome"><b>Cerâmica Aspen White</b><small>Ceral · 61,5x61,5 cm · Tipo&nbsp;A</small></div>
+        <div class="preco"><svg class="neve-topo" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><use href="#neve-forma"/></svg><span class="de">Por apenas</span><span class="valor"><sup>R$</sup>34,90 <em>o m²</em></span><span class="un">ou 10x de R$ 3,49</span></div>
+      </article>
+      <article class="oferta slide" tabindex="0">
+        <div class="foto-prod"><img src="img/ofertas/pisano.webp" alt="Cerâmica Pisano Neutral, Ceral · 61,5x61,5 cm · Tipo A" width="600" height="450" loading="lazy" draggable="false"></div>
+        <div class="nome"><b>Cerâmica Pisano Neutral</b><small>Ceral · 61,5x61,5 cm · Tipo&nbsp;A</small></div>
+        <div class="preco"><svg class="neve-topo" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><use href="#neve-forma"/></svg><span class="de">Por apenas</span><span class="valor"><sup>R$</sup>34,90 <em>o m²</em></span><span class="un">ou 10x de R$ 3,49</span></div>
+      </article>
+      <article class="oferta slide" tabindex="0">
+        <div class="foto-prod"><img src="img/ofertas/calacata.webp" alt="Porcelanato Calacata Oro, Cerbras · 70x70 cm · Tipo A" width="600" height="450" loading="lazy" draggable="false"></div>
+        <div class="nome"><b>Porcelanato Calacata Oro</b><small>Cerbras · 70x70 cm · Tipo&nbsp;A</small></div>
+        <div class="preco"><svg class="neve-topo" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><use href="#neve-forma"/></svg><span class="de">Por apenas</span><span class="valor"><sup>R$</sup>49,90 <em>o m²</em></span><span class="un">ou 10x de R$ 4,99</span></div>
+      </article>
+      <article class="oferta slide" tabindex="0">
+        <div class="foto-prod"><img src="img/ofertas/technatto.webp" alt="Porcelanato Technatto White, Cerbras · 94,5x94,5 cm · Tipo A" width="600" height="450" loading="lazy" draggable="false"></div>
+        <div class="nome"><b>Porcelanato Technatto White</b><small>Cerbras · 94,5x94,5 cm · Tipo&nbsp;A</small></div>
+        <div class="preco"><svg class="neve-topo" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><use href="#neve-forma"/></svg><span class="de">Por apenas</span><span class="valor"><sup>R$</sup>59,90 <em>o m²</em></span><span class="un">ou 10x de R$ 5,99</span></div>
+      </article>
+    </div>
+    <div class="pontos" aria-hidden="true"></div>
   </section>
 
-  <h3 class="grupo">Para a casa</h3>
-  <section class="ofertas">
-    <article class="oferta revelar" tabindex="0">
-      <div class="nome"><b>Ar-condicionado Inverter</b><small>Vertys · 12.000 BTUs</small></div>
-      <div class="preco"><svg class="neve-topo" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><use href="#neve-forma"/></svg><span class="de">Por apenas</span><span class="valor longo"><sup>R$</sup><span class="conta" data-valor="2199.90">2.199,90</span></span><span class="un">a unidade</span></div>
-    </article>
-    <article class="oferta revelar" tabindex="0">
-      <div class="nome"><b>Smart TV 32"</b><small>Philco</small></div>
-      <div class="preco"><svg class="neve-topo" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><use href="#neve-forma"/></svg><span class="de">Por apenas</span><span class="valor"><sup>R$</sup><span class="conta" data-valor="999.90">999,90</span></span><span class="un">a unidade</span></div>
-    </article>
-    <article class="oferta revelar" tabindex="0">
-      <div class="nome"><b>Ventilador de mesa Breeze</b><small>Elgin · 40 cm</small></div>
-      <div class="preco"><svg class="neve-topo" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><use href="#neve-forma"/></svg><span class="de">Por apenas</span><span class="valor"><sup>R$</sup><span class="conta" data-valor="149.90">149,90</span></span><span class="un">a unidade</span></div>
-    </article>
-    <article class="oferta revelar" tabindex="0">
-      <div class="nome"><b>Sanduicheira Grill Inox</b><small>WAP</small></div>
-      <div class="preco"><svg class="neve-topo" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><use href="#neve-forma"/></svg><span class="de">Por apenas</span><span class="valor"><sup>R$</sup><span class="conta" data-valor="99.90">99,90</span></span><span class="un">a unidade</span></div>
-    </article>
-    <article class="oferta revelar" tabindex="0">
-      <div class="nome"><b>Tinta Hplus Branco Neve</b><small>Hidracor · 15 litros</small></div>
-      <div class="preco"><svg class="neve-topo" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><use href="#neve-forma"/></svg><span class="de">Por apenas</span><span class="valor"><sup>R$</sup><span class="conta" data-valor="89.90">89,90</span></span><span class="un">a unidade</span></div>
-    </article>
+  <section class="carrossel revelar" aria-roledescription="carrossel" aria-label="Para a casa">
+    <div class="topo-car"><h3 class="grupo">Para a casa</h3><div class="setas"><button type="button" class="seta volta" aria-label="Oferta anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="seta vai" aria-label="Próxima oferta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+    <div class="trilha">
+      <article class="oferta slide" tabindex="0">
+        <div class="foto-prod"><img src="img/ofertas/ar.webp" alt="Ar-condicionado Inverter, Vertys · 12.000 BTUs" width="600" height="450" loading="lazy" draggable="false"></div>
+        <div class="nome"><b>Ar-condicionado Inverter</b><small>Vertys · 12.000 BTUs</small></div>
+        <div class="preco"><svg class="neve-topo" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><use href="#neve-forma"/></svg><span class="de">Por apenas</span><span class="valor longo"><sup>R$</sup>2.199,90</span><span class="un">ou 10x de R$ 219,99</span></div>
+      </article>
+      <article class="oferta slide" tabindex="0">
+        <div class="foto-prod"><img src="img/ofertas/tv.webp" alt="Smart TV 32 polegadas, Philco" width="600" height="450" loading="lazy" draggable="false"></div>
+        <div class="nome"><b>Smart TV 32"</b><small>Philco</small></div>
+        <div class="preco"><svg class="neve-topo" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><use href="#neve-forma"/></svg><span class="de">Por apenas</span><span class="valor"><sup>R$</sup>999,90</span><span class="un">ou 10x de R$ 99,99</span></div>
+      </article>
+      <article class="oferta slide" tabindex="0">
+        <div class="foto-prod"><img src="img/ofertas/ventilador.webp" alt="Ventilador de mesa Breeze, Elgin · 40 cm" width="600" height="450" loading="lazy" draggable="false"></div>
+        <div class="nome"><b>Ventilador de mesa Breeze</b><small>Elgin · 40 cm</small></div>
+        <div class="preco"><svg class="neve-topo" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><use href="#neve-forma"/></svg><span class="de">Por apenas</span><span class="valor"><sup>R$</sup>149,90</span><span class="un">ou 10x de R$ 14,99</span></div>
+      </article>
+      <article class="oferta slide" tabindex="0">
+        <div class="foto-prod"><img src="img/ofertas/grill.webp" alt="Sanduicheira Grill Inox, WAP" width="600" height="450" loading="lazy" draggable="false"></div>
+        <div class="nome"><b>Sanduicheira Grill Inox</b><small>WAP</small></div>
+        <div class="preco"><svg class="neve-topo" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><use href="#neve-forma"/></svg><span class="de">Por apenas</span><span class="valor"><sup>R$</sup>99,90</span><span class="un">ou 10x de R$ 9,99</span></div>
+      </article>
+      <article class="oferta slide" tabindex="0">
+        <div class="foto-prod"><img src="img/ofertas/tinta.webp" alt="Tinta Hplus Branco Neve, Hidracor · 15 litros" width="600" height="450" loading="lazy" draggable="false"></div>
+        <div class="nome"><b>Tinta Hplus Branco Neve</b><small>Hidracor · 15 litros</small></div>
+        <div class="preco"><svg class="neve-topo" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><use href="#neve-forma"/></svg><span class="de">Por apenas</span><span class="valor"><sup>R$</sup>89,90</span><span class="un">ou 10x de R$ 8,99</span></div>
+      </article>
+    </div>
+    <div class="pontos" aria-hidden="true"></div>
   </section>
 
   <section class="cartao loja-cartao revelar">
@@ -686,6 +733,40 @@ var CONFIG = {
   } else {
     document.querySelectorAll('.revelar').forEach(function(x){ x.classList.add('visivel'); });
   }
+})();
+</script>
+<script>
+/* Carrossel de ofertas (só visual): passa sozinho, em volta contínua; para quando o cliente toca */
+(function(){
+  var parado = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.carrossel').forEach(function(car, k){
+    var tr = car.querySelector('.trilha'), reais = [].slice.call(tr.children), n = reais.length, pts = car.querySelector('.pontos');
+    // cópias antes e depois, para a volta não ter fim
+    function copia(o){ var c = o.cloneNode(true); c.setAttribute('aria-hidden','true'); c.tabIndex = -1; c.querySelector('img').loading = 'eager'; c.addEventListener('click', function(){ o.click(); }); return c; }
+    reais.forEach(function(o){ tr.insertBefore(copia(o), reais[0]); });
+    reais.forEach(function(o){ tr.appendChild(copia(o)); });
+    reais.forEach(function(){ pts.appendChild(document.createElement('i')); });
+    var todos = tr.children, visivel = false, segura = false, volta = 0, fim = 0;
+    function alvo(i){ var s = todos[i]; return s.offsetLeft - tr.offsetLeft - (tr.clientWidth - s.offsetWidth) / 2; }
+    function atual(){ var m = 0, d = 1e9; for (var i = 0; i < todos.length; i++) { var x = Math.abs(alvo(i) - tr.scrollLeft); if (x < d) { d = x; m = i; } } return m; }
+    function pular(i){ tr.style.scrollSnapType = 'none'; tr.scrollLeft = alvo(i); void tr.offsetWidth; tr.style.scrollSnapType = ''; }
+    function marcar(){ var a = atual() % n; [].forEach.call(pts.children, function(p, i){ p.classList.toggle('on', i === a); }); }
+    function acertar(){ var a = atual(); if (a < n || a >= 2 * n) pular(n + a % n); }
+    function ir(d){ acertar(); tr.scrollTo({left: alvo(atual() + d), behavior: parado ? 'auto' : 'smooth'}); }
+    tr.addEventListener('scroll', function(){ marcar(); clearTimeout(fim); fim = setTimeout(function(){ if (!segura) acertar(); }, 160); }, {passive:true});
+    function pausar(ms){ volta = Date.now() + ms; }
+    tr.addEventListener('touchstart', function(){ segura = true; }, {passive:true});
+    ['touchend','touchcancel'].forEach(function(e){ tr.addEventListener(e, function(){ segura = false; pausar(5000); }, {passive:true}); });
+    tr.addEventListener('wheel', function(){ pausar(5000); }, {passive:true});
+    car.addEventListener('mouseenter', function(){ segura = true; }); car.addEventListener('mouseleave', function(){ segura = false; });
+    car.addEventListener('focusin', function(){ pausar(8000); });
+    car.querySelector('.vai').addEventListener('click', function(){ pausar(5000); ir(1); });
+    car.querySelector('.volta').addEventListener('click', function(){ pausar(5000); ir(-1); });
+    window.addEventListener('resize', function(){ pular(n + atual() % n); });
+    pular(n); marcar();
+    if ('IntersectionObserver' in window) new IntersectionObserver(function(e){ visivel = e[0].isIntersecting; }, {threshold:.35}).observe(car);
+    if (!parado) setTimeout(function(){ setInterval(function(){ if (visivel && !segura && !document.hidden && Date.now() > volta) ir(1); }, 2800); }, k * 1400);
+  });
 })();
 </script>
 <script>
